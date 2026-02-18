@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tx-manager-config
+  namespace: payments
+  labels:
+    app: tx-manager
+    app.kubernetes.io/name: tx-manager
+    app.kubernetes.io/component: configuration
+data:
+  PORT: "8080"
+  SERVICE_TIMEOUT: "30"
+  CURRENCY_CONVERTER_URL: "http://currency-converter.payments.svc.cluster.local"
+  AUTHORIZATION_SERVICE_URL: "http://authorization-service.payments.svc.cluster.local"
